@@ -22,7 +22,7 @@ export function WidgetWrapper({ config, children }: WidgetWrapperProps) {
   return (
     <ThemeProvider theme={theme}>
       <div
-        className={`w-full h-full flex items-center justify-center ${!config.bg ? style.bg : ""} ${style.text}`}
+        className={`w-full h-full overflow-hidden flex items-center justify-center ${!config.bg ? style.bg : ""} ${style.text}`}
         style={customStyle}
       >
         {children}

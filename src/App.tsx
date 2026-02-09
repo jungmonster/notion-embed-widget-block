@@ -1,41 +1,26 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
+import Landing from "./components/Landing";
 
 // 위젯 컴포넌트 lazy 로딩
 const DDay = lazy(() => import("./components/widgets/DDay"));
 const Quote = lazy(() => import("./components/widgets/Quote"));
+const Clock = lazy(() => import("./components/widgets/Clock"));
+const Pomodoro = lazy(() => import("./components/widgets/Pomodoro"));
+const Counter = lazy(() => import("./components/widgets/Counter"));
+const Progress = lazy(() => import("./components/widgets/Progress"));
+const HabitTracker = lazy(() => import("./components/widgets/HabitTracker"));
+const MiniCalendar = lazy(() => import("./components/widgets/MiniCalendar"));
+const Stopwatch = lazy(() => import("./components/widgets/Stopwatch"));
+const TextBanner = lazy(() => import("./components/widgets/TextBanner"));
+const YearProgress = lazy(() => import("./components/widgets/YearProgress"));
+const Dice = lazy(() => import("./components/widgets/Dice"));
 
 /** 로딩 스피너 */
 function Loading() {
   return (
     <div className="w-full h-full flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
-    </div>
-  );
-}
-
-/** 홈 페이지 (위젯 목록) */
-function Home() {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center gap-6 bg-white text-gray-900 p-8">
-      <h1 className="text-2xl font-bold">Notion Embed Widget Block</h1>
-      <p className="text-gray-500 text-center">
-        Notion에 embed할 수 있는 위젯 모음
-      </p>
-      <div className="flex flex-col gap-3 text-sm">
-        <a
-          href="dday?date=2026-12-31&title=올해%20남은%20날&theme=light"
-          className="text-blue-500 hover:underline"
-        >
-          /dday — D-Day 카운트다운
-        </a>
-        <a
-          href="quote?lang=ko&refresh=click&theme=light"
-          className="text-blue-500 hover:underline"
-        >
-          /quote — 오늘의 명언
-        </a>
-      </div>
     </div>
   );
 }
@@ -47,9 +32,19 @@ export default function App() {
     <BrowserRouter basename={BASE}>
       <Suspense fallback={<Loading />}>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Landing />} />
           <Route path="/dday" element={<DDay />} />
           <Route path="/quote" element={<Quote />} />
+          <Route path="/clock" element={<Clock />} />
+          <Route path="/pomodoro" element={<Pomodoro />} />
+          <Route path="/counter" element={<Counter />} />
+          <Route path="/progress" element={<Progress />} />
+          <Route path="/habits" element={<HabitTracker />} />
+          <Route path="/calendar" element={<MiniCalendar />} />
+          <Route path="/stopwatch" element={<Stopwatch />} />
+          <Route path="/banner" element={<TextBanner />} />
+          <Route path="/year-progress" element={<YearProgress />} />
+          <Route path="/dice" element={<Dice />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
